@@ -4,6 +4,8 @@ LABEL maintainer="LSIT Systems <lsitops@ucsb.edu>"
 
 USER root
 
+RUN apt update && apt install -y texlive-full && apt clean
+
 RUN R -e "install.packages(c('AER', 'dslabs', 'estimatr', 'fixest', 'gt', 'ISLR', 'kableExtra', 'modelsummary', 'rdrobust', 'tidysynth'), repos = 'https://cloud.r-project.org/', Ncpus = parallel::detectCores())" &&\
     /usr/local/bin/fix-permissions "${CONDA_DIR}" || true
 
